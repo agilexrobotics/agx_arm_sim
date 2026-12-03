@@ -192,7 +192,7 @@
   <xacro:if value="${arm == 'piper_x'}">
 
     <xacro:if value="${ee == 'none'}">
-      <xacro:include filename="${urdf_root}/piper_x/urdf/piper_x_description.urdf"/>
+      <xacro:include filename="${urdf_root}/piper_x/urdf/piper_x_description_racket.urdf"/>
     </xacro:if>
 
     <xacro:if value="${ee == 'gripper'}">

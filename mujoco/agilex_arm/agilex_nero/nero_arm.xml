@@ -5,10 +5,10 @@
 
   <default>
     <default class="nero">
-      <joint frictionloss="1" armature="0.01" damping="2000"/>
+      <joint frictionloss="0.3" armature="0.005" damping="0.5"/>
       <position inheritrange="1" forcerange="-100 100"/>
       <default class="finger">
-        <joint frictionloss="1" type="slide" damping="1000"/>
+        <joint frictionloss="0" type="slide" damping="0.5"/>
         <position forcerange="-10 10"/>
       </default>
       <default class="visual">
@@ -88,13 +88,13 @@
                     <geom pos="0.0375 -2.02026e-08 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" mesh="gripper_base"/>
                     <body name="gripper_link1" pos="0.1733 -5.19024e-07 -0.0235005" quat="-1.27026e-06 0.707108 0.707105 -1.30815e-06">
                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.477798 0.572974 -0.518028 0.418398" mass="0.025" diaginertia="7.74531e-05 7.36783e-05 5.0886e-06"/>
-                      <joint name="gripper_joint1" pos="0 0 0" axis="0 0 1" type="slide" range="0 0.05" actuatorfrcrange="-10 10"/>
+                      <joint name="gripper_joint1" class="finger" pos="0 0 0" axis="0 0 1" type="slide" range="0 0.05" actuatorfrcrange="-10 10"/>
                       <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="gripper_link1"/>
                       <geom type="mesh" mesh="gripper_link1"/>
                     </body>
                     <body name="gripper_link2" pos="0.1733 -5.19024e-07 -0.0235005" quat="0.707105 -1.30815e-06 1.30815e-06 -0.707108">
                       <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.477798 0.572974 -0.518028 0.418398" mass="0.025" diaginertia="7.74531e-05 7.36783e-05 5.0886e-06"/>
-                      <joint name="gripper_joint2" pos="0 0 0" axis="0 0 -1" type="slide" range="-0.05 0" actuatorfrcrange="-10 10"/>
+                      <joint name="gripper_joint2" class="finger" pos="0 0 0" axis="0 0 -1" type="slide" range="-0.05 0" actuatorfrcrange="-10 10"/>
                       <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="gripper_link2"/>
                       <geom type="mesh" mesh="gripper_link2"/>
                     </body>
@@ -110,6 +110,9 @@
 
   <contact>
     <exclude body1="base_link" body2="link1"/>
+    <!-- gripper_flange is merged into link7 and overlaps link5's mesh at the wrist -->
+    <exclude body1="link5" body2="link7"/>
+    <exclude body1="gripper_link1" body2="gripper_link2"/>
   </contact>
   
   <equality>
@@ -121,10 +124,10 @@
     <position name="joint2" joint="joint2" class="nero" kp="80" kv="5"/>
     <position name="joint3" joint="joint3" class="nero" kp="80" kv="5"/>
     <position name="joint4" joint="joint4" class="nero" kp="40" kv="5"/>
-    <position name="joint5" joint="joint5" class="nero" kp="10" kv="1.5"/>
-    <position name="joint6" joint="joint6" class="nero" kp="10" kv="1.5"/>
-    <position name="joint7" joint="joint7" class="nero" kp="10" kv="1.5"/>
-    <position name="gripper" joint="gripper_joint1" class="finger" kp="40" kv="5"/>
+    <position name="joint5" joint="joint5" class="nero" kp="40" kv="3"/>
+    <position name="joint6" joint="joint6" class="nero" kp="40" kv="3"/>
+    <position name="joint7" joint="joint7" class="nero" kp="40" kv="3"/>
+    <position name="gripper" joint="gripper_joint1" class="finger" kp="1000" kv="10"/>
   </actuator>
 
   <keyframe>

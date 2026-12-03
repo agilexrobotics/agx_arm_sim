@@ -1,0 +1,156 @@
+<!-- Converted from agx_arm_description/urdf/piper_h_gripper_d435.urdf -->
+<mujoco model="piper_h_gripper_d435">
+  <compiler angle="radian" meshdir="assets" autolimits="true" balanceinertia="true"/>
+
+  <option integrator="implicitfast" cone="elliptic" impratio="10"/>
+
+  <default>
+    <default class="piper">
+      <joint frictionloss="0.3" armature="0.005"/>
+      <position inheritrange="1" forcerange="-100 100"/>
+      <default class="finger">
+        <joint frictionloss="0" type="slide"/>
+        <position forcerange="-10 10"/>
+      </default>
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" density="0"/>
+      </default>
+      <default class="collision">
+        <geom group="3" type="mesh"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="gray_mat" rgba="0.59 0.59 0.59 1"/>
+    <material name="light_gray_mat" rgba="0.85 0.85 0.85 1"/>
+    <material name="dark_gray_mat" rgba="0.14 0.14 0.14 1"/>
+    <material name="aluminum" rgba="0.5 0.5 0.5 1"/>
+
+    <mesh name="base_link" file="base_link.stl"/>
+    <mesh name="link1" file="link1.stl"/>
+    <mesh name="link2" file="link2.stl"/>
+    <mesh name="link3" file="link3.stl"/>
+    <mesh name="link4" file="link4.stl"/>
+    <mesh name="link5" file="link5.stl"/>
+    <mesh name="link6" file="link6.stl"/>
+    <mesh name="gripper_base" file="gripper_base.stl"/>
+    <mesh name="gripper_link1" file="gripper_link1.stl"/>
+    <mesh name="gripper_link2" file="gripper_link2.stl"/>
+    <mesh name="realsense_mid_stand" file="realsense_mid_stand.stl"/>
+    <mesh name="d435" file="d435.stl"/>
+  </asset>
+
+  <worldbody>
+    <light name="spotlight" mode="targetbodycom" target="gripper_base" pos="0 0 1"/>
+    <body name="base_link" childclass="piper" gravcomp="1">
+      <inertial pos="-0.004736412 2.568291e-05 0.04145152" mass="1.02"
+        fullinertia="0.00267433 0.00282612 0.00089624 -7.3e-07 -0.00017389 4e-07"/>
+      <geom class="visual" mesh="base_link" material="light_gray_mat"/>
+      <geom class="collision" mesh="base_link"/>
+      <body name="link1" pos="0 0 0.123" gravcomp="1">
+        <inertial pos="0.00032 -0.00041 -0.00348" mass="0.71"
+          fullinertia="0.00050027 0.00040879 0.00045802 7.8e-07 6.26e-06 4.62e-06"/>
+        <joint name="joint1" axis="0 0 1" range="-2.6179938 2.6179938"/>
+        <geom class="visual" mesh="link1" material="light_gray_mat"/>
+        <geom class="collision" mesh="link1"/>
+        <body name="link2" quat="0.04797096 -0.04797092 -0.7054777 -0.7054777" gravcomp="1">
+          <inertial pos="0.21852 -0.00861 0.00126" mass="1.16"
+            fullinertia="0.00111915 0.06763251 0.067559 0.00182916 0.00019233 7.67e-06"/>
+          <joint name="joint2" axis="0 0 1" range="0 3.1415926"/>
+          <geom class="visual" mesh="link2" material="light_gray_mat"/>
+          <geom class="collision" mesh="link2"/>
+          <body name="link3" pos="0.28503 0 0" quat="0.624016 0 0 -0.7814116" gravcomp="1">
+            <inertial pos="-0.01999 -0.14808 -0.00053" mass="0.5"
+              fullinertia="0.01347608 0.00046377 0.01363321 0.00161034 6.6e-07 1.62e-06"/>
+            <joint name="joint3" axis="0 0 1" range="-2.9670597 0"/>
+            <geom class="visual" mesh="link3" material="light_gray_mat"/>
+            <geom class="collision" mesh="link3"/>
+            <body name="link4" pos="-0.02198 -0.25575 0" quat="0.7071068 0.7071068 0 0" gravcomp="1">
+              <inertial pos="0.00013 -0.00076 -0.00394" mass="0.38"
+                fullinertia="0.00017844 0.00018914 0.00014613 6.2e-07 6.7e-07 4.08e-06"/>
+              <joint name="joint4" axis="0 0 1" range="-1.7453292 1.7453292"/>
+              <geom class="visual" mesh="link4" material="light_gray_mat"/>
+              <geom class="collision" mesh="link4"/>
+              <body name="link5" quat="0.7071068 -0.7071068 0 0" gravcomp="1">
+                <inertial pos="0.00018 -0.06104 -0.00227" mass="0.39"
+                  fullinertia="0.00172318 0.00017936 0.00171172 2.59e-06 1e-07 9.9e-06"/>
+                <joint name="joint5" axis="0 0 1" range="-1.2217304 1.2217304"/>
+                <geom class="visual" mesh="link5" material="light_gray_mat"/>
+                <geom class="collision" mesh="link5"/>
+                <body name="link6" pos="0 -0.0963 0" quat="0.7071068 0.7071068 0 0" gravcomp="1">
+                  <inertial pos="-3e-05 6e-05 -0.002" mass="0.007"
+                    fullinertia="0.00152112 0.00138626 0.00031152 2.02e-06 2.61e-06 2e-08"/>
+                  <joint name="joint6" axis="0 0 1" range="-2.0943951 2.0943951"/>
+                  <geom class="visual" mesh="link6" material="gray_mat"/>
+                  <geom class="collision" mesh="link6"/>
+                  <!-- fixed: gripper_base_joint -->
+                  <body name="gripper_base" gravcomp="1">
+                    <inertial pos="-0.0001838072 8.050332e-05 0.03214367" mass="0.45"
+                      fullinertia="0.00092934 0.00071447 0.00039442 3.4e-07 -7.38e-06 5e-08"/>
+                    <geom class="visual" mesh="gripper_base" material="dark_gray_mat"/>
+                    <geom class="collision" mesh="gripper_base"/>
+                    <site name="tcp" pos="0 0 0.1358" size="0.005" rgba="1 0 0 1" group="4"/>
+                    <body name="gripper_link1" pos="0 0 0.1358" quat="0.7071068 0.7071068 0 0" gravcomp="1">
+                      <inertial pos="0.0006512319 -0.04919299 0.009722588" mass="0.025"
+                        fullinertia="7.371e-05 7.81e-06 7.47e-05 -1.13e-06 2.1e-07 -1.372e-05"/>
+                      <joint name="gripper_joint1" class="finger" axis="0 0 1" range="0 0.05"/>
+                      <geom class="visual" mesh="gripper_link1" material="gray_mat"/>
+                      <geom class="collision" mesh="gripper_link1" friction="1.5 0.01 0.001"/>
+                    </body>
+                    <body name="gripper_link2" pos="0 0 0.1358" quat="1.894685e-08 1.894685e-08 -0.7071068 -0.7071068" gravcomp="1">
+                      <inertial pos="0.0006512319 -0.04919299 0.009722588" mass="0.025"
+                        fullinertia="7.371e-05 7.81e-06 7.47e-05 -1.13e-06 2.1e-07 -1.372e-05"/>
+                      <joint name="gripper_joint2" class="finger" axis="0 0 -1" range="-0.05 0"/>
+                      <geom class="visual" mesh="gripper_link2" material="gray_mat"/>
+                      <geom class="collision" mesh="gripper_link2" friction="1.5 0.01 0.001"/>
+                    </body>
+                    <!-- fixed: camera_stand_joint -->
+                    <body name="camera_stand_link" pos="-0.034 -0.001 0.022" gravcomp="1">
+                      <inertial pos="0 0 0" mass="0.2" diaginertia="0.0002 0.0002 0.0001"/>
+                      <geom class="visual" mesh="realsense_mid_stand" quat="0.5003982 -0.4999998 -0.4996018 0.4999998" material="dark_gray_mat"/>
+                      <geom class="collision" mesh="realsense_mid_stand"/>
+                      <!-- fixed: d435_camera_joint + camera_joint + camera_link_joint -->
+                      <body name="d435_camera_link" pos="-0.031 -0.028 0.0018" quat="0.819648 0 -0.5728675 0" gravcomp="1">
+                        <body name="camera_link" pos="0.0106 0.0175 0.0125" gravcomp="1">
+                          <inertial pos="0 0 0" mass="0.072" diaginertia="0.003881243 0.00049894 0.003879257"/>
+                          <geom class="visual" mesh="d435" pos="0.0043 -0.0175 0" quat="0.5 0.5 0.5 0.5" material="aluminum"/>
+                          <geom class="collision" type="box" size="0.012525 0.045 0.0125" pos="0 -0.0175 0"/>
+                          <!-- ROS camera_link: x forward, z up; MuJoCo camera looks along -z -->
+                          <camera name="d435_color" pos="0 0 0" xyaxes="0 -1 0 0 0 1" fovy="42.5"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base_link" body2="link1"/>
+    <exclude body1="gripper_link1" body2="gripper_link2"/>
+  </contact>
+
+  <equality>
+    <joint joint1="gripper_joint2" joint2="gripper_joint1" polycoef="0 -1 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <position name="joint1" joint="joint1" class="piper" kp="80" kv="5"/>
+    <position name="joint2" joint="joint2" class="piper" kp="80" kv="5"/>
+    <position name="joint3" joint="joint3" class="piper" kp="80" kv="5"/>
+    <position name="joint4" joint="joint4" class="piper" kp="40" kv="3"/>
+    <position name="joint5" joint="joint5" class="piper" kp="40" kv="3"/>
+    <position name="joint6" joint="joint6" class="piper" kp="40" kv="3"/>
+    <position name="gripper" joint="gripper_joint1" class="finger" kp="1000" kv="10"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>
