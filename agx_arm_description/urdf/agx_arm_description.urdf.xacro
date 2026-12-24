@@ -192,7 +192,7 @@
   <xacro:if value="${arm == 'piper_x'}">
 
     <xacro:if value="${ee == 'none'}">
-      <xacro:include filename="${urdf_root}/piper_x/urdf/piper_x_description_racket.urdf"/>
+      <xacro:include filename="${urdf_root}/piper_x/urdf/piper_x_description.urdf"/>
     </xacro:if>
 
     <xacro:if value="${ee == 'gripper'}">
@@ -252,21 +252,21 @@
     </xacro:if>
     <xacro:if value="${ee == 'teach'}">
       <xacro:include filename="$(find agx_arm_description)/urdf/teach_pendant.urdf.xacro"/>
-      <xacro:include filename="$(find agx_arm_description)/agx_arm_urdf/nero/urdf/nero_with_gripper_flange_description.xacro"/>
+      <xacro:include filename="${urdf_root}/nero/urdf/nero_with_flange_description.xacro"/>
       <joint name="gripper_base_joint" type="fixed">
           <origin xyz="0 0 0.0055" rpy="0 0 0"/>
-          <parent link="gripper_flange"/>
+          <parent link="flange_link"/>
           <child link="gripper_base"/>
       </joint>
     </xacro:if>
 
     <xacro:if value="${ee == 'pika'}">
-      <xacro:include filename="$(find agx_arm_description)/agx_arm_urdf/nero/urdf/nero_with_gripper_flange_description.xacro"/>
+      <xacro:include filename="${urdf_root}/nero/urdf/nero_with_flange_description.xacro"/>
       <xacro:include filename="$(find agx_arm_description)/urdf/pika2_gripper.urdf"/>
 
     <joint name="gripper_base_joint" type="fixed">
         <origin xyz="0 0 0" rpy="0 0 0"/>
-        <parent link="gripper_flange"/>
+        <parent link="flange_link"/>
         <child link="gripper_base_link"/>
     </joint>
 
